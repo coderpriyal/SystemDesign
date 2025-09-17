@@ -2,15 +2,16 @@ package com.example.TicketSystem.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.UUID;
 
 
 @Entity
 @Table(name = "users")
 public class User {
 @Id
-@Column(columnDefinition = "uuid")
-private UUID userId = UUID.randomUUID();
+@Column(columnDefinition = "Long")
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+
+private Long userId;
 
 
 private String name;
@@ -26,8 +27,8 @@ private String passwordHash;
 private Instant createdAt = Instant.now();
 
 
-public UUID getUserId() { return userId; }
-public void setUserId(UUID userId) { this.userId = userId; }
+public Long getUserId() { return userId; }
+public void setUserId(Long userId) { this.userId = userId; }
 public String getName() { return name; }
 public void setName(String name) { this.name = name; }
 public String getEmail() { return email; }

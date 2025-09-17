@@ -1,15 +1,14 @@
 package com.example.TicketSystem.entity;
 
 import jakarta.persistence.*;
-import java.util.UUID;
 
 
 @Entity
 @Table(name = "seat", uniqueConstraints = @UniqueConstraint(columnNames = {"show_id","seat_number"}))
 public class Seat {
 @Id
-@Column(columnDefinition = "uuid")
-private UUID seatId = UUID.randomUUID();
+@Column(columnDefinition = "Long")
+private Long seatId;
 
 
 @ManyToOne(optional = false)
@@ -32,8 +31,8 @@ private Long version;
 public enum Status { AVAILABLE, BOOKED }
 
 
-public UUID getSeatId() { return seatId; }
-public void setSeatId(UUID seatId) { this.seatId = seatId; }
+public Long getSeatId() { return seatId; }
+public void setSeatId(Long seatId) { this.seatId = seatId; }
 public Show getShow() { return show; }
 public void setShow(Show show) { this.show = show; }
 public String getSeatNumber() { return seatNumber; }

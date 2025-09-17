@@ -2,15 +2,14 @@ package com.example.TicketSystem.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.UUID;
 
 
 @Entity
 @Table(name = "show_table")
 public class Show {
 @Id
-@Column(columnDefinition = "uuid")
-private UUID showId = UUID.randomUUID();
+@Column(columnDefinition = "Long")
+private Long showId;
 
 
 @ManyToOne(optional = false)
@@ -27,8 +26,8 @@ private Instant showTime;
 private String screenNo;
 
 
-public UUID getShowId() { return showId; }
-public void setShowId(UUID showId) { this.showId = showId; }
+public Long getShowId() { return showId; }
+public void setShowId(Long showId) { this.showId = showId; }
 public Movie getMovie() { return movie; }
 public void setMovie(Movie movie) { this.movie = movie; }
 public Theater getTheater() { return theater; }

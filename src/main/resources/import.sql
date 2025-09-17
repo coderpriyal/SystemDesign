@@ -1,26 +1,34 @@
--- Insert Movies
-INSERT INTO movie (movie_id, title, language, genre, duration)
-VALUES 
-(gen_random_uuid(), 'Inception', 'English', 'Sci-Fi', 148),
-(gen_random_uuid(), '3 Idiots', 'Hindi', 'Comedy-Drama', 170);
+-- -- Users
+-- INSERT INTO users (name, email, password_hash) 
+-- VALUES ('Priyal', 'priyal@example.com', 'hashedpass');
 
--- Insert Theater
-INSERT INTO theater (theater_id, name, city)
-VALUES 
-('11111111-1111-1111-1111-111111111111', 'PVR Cinemas', 'Mumbai');
+-- -- Movies
+-- INSERT INTO movie (title, language, genre, duration)
+-- VALUES 
+-- ('Inception', 'English', 'Sci-Fi', 148),
+-- ('3 Idiots', 'Hindi', 'Comedy/Drama', 171),
+-- ('Avengers: Endgame', 'English', 'Action', 181);
 
--- Insert Show
-INSERT INTO show (show_id, movie_id, theater_id, show_time, screen_no)
-VALUES
-('33333333-3333-3333-3333-333333333333',
- (SELECT movie_id FROM movie WHERE title = 'Inception'),
- '11111111-1111-1111-1111-111111111111',
- '2025-09-20 18:30:00', 1);
+-- -- Theaters
+-- INSERT INTO theater (name, city)
+-- VALUES 
+-- ('PVR Phoenix', 'Mumbai'),
+-- ('INOX R City', 'Mumbai'),
+-- ('Cinepolis Seawoods', 'Navi Mumbai');
 
--- Insert Seats for the Show
-INSERT INTO seat (seat_id, show_id, seat_number, status, version) VALUES
-(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', 'A1', 'AVAILABLE', 0),
-(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', 'A2', 'AVAILABLE', 0),
-(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', 'A3', 'AVAILABLE', 0),
-(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', 'A4', 'AVAILABLE', 0),
-(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', 'A5', 'AVAILABLE', 0);
+-- -- Shows
+-- INSERT INTO show_table (movie_id, theater_id, show_time, screen_no)
+-- VALUES
+-- (1, 1, '2025-09-18 18:30:00', 1),
+-- (2, 1, '2025-09-18 21:30:00', 2),
+-- (3, 2, '2025-09-18 19:00:00', 1),
+-- (1, 3, '2025-09-19 20:00:00', 1);
+
+-- -- Seats (for show_id=1)
+-- INSERT INTO seat (show_id, seat_number, status)
+-- VALUES
+-- (1, 'A1', 'AVAILABLE'),
+-- (1, 'A2', 'AVAILABLE'),
+-- (1, 'A3', 'AVAILABLE'),
+-- (1, 'B1', 'AVAILABLE'),
+-- (1, 'B2', 'AVAILABLE');

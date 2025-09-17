@@ -1,22 +1,23 @@
 package com.example.TicketSystem.entity;
 
 import jakarta.persistence.*;
-import java.util.UUID;
 
 
 @Entity
 public class Movie {
 @Id
-@Column(columnDefinition = "uuid")
-private UUID movieId = UUID.randomUUID();
+@Column(columnDefinition = "BINARY(16)")
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long  movieId;
 private String title;
 private String language;
 private String genre;
+@Column(name = "duration")
 private int durationMinutes;
 
 
-public UUID getMovieId() { return movieId; }
-public void setMovieId(UUID movieId) { this.movieId = movieId; }
+public Long getMovieId() { return movieId; }
+public void setMovieId(Long movieId) { this.movieId = movieId; }
 public String getTitle() { return title; }
 public void setTitle(String title) { this.title = title; }
 public String getLanguage() { return language; }

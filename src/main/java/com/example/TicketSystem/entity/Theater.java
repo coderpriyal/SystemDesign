@@ -1,20 +1,18 @@
 package com.example.TicketSystem.entity;
 
 import jakarta.persistence.*;
-import java.util.UUID;
-
 
 @Entity
 public class Theater {
 @Id
-@Column(columnDefinition = "uuid")
-private UUID theaterId = UUID.randomUUID();
+@Column(columnDefinition = "Long")
+private Long theaterId;
 private String name;
 private String city;
 
 
-public UUID getTheaterId() { return theaterId; }
-public void setTheaterId(UUID theaterId) { this.theaterId = theaterId; }
+public Long getTheaterId() { return theaterId; }
+public void setTheaterId(Long theaterId) { this.theaterId = theaterId; }
 public String getName() { return name; }
 public void setName(String name) { this.name = name; }
 public String getCity() { return city; }
